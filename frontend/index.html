@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twiggy Genie</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff7f0;
+    color: #302342;
+}
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #ddd;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #7138c8;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    margin-left: 20px;
+}
+
+.hero {
+    margin: 30px auto;
+    width: 88%;
+    padding: 45px;
+    border-radius: 25px;
+    background: linear-gradient(120deg,#7138c8,#f47a42);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+.hero img {
+    width: 300px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+button {
+    background: #ff914d;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+button:hover {
+    background: #7138c8;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+section {
+    width: 88%;
+    margin: 40px auto;
+}
+
+h2 {
+    color: #7138c8;
+    margin-bottom: 22px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 22px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    padding-bottom: 18px;
+    box-shadow: 0 5px 18px #ddd;
+}
+
+.food-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px;
+}
+
+.food-card p {
+    margin: 0 15px 15px;
+    color: #777;
+}
+
+.food-card button {
+    margin-left: 15px;
+}
+
+.chat {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #ddd;
+    max-width: 750px;
+}
+
+#chat-box {
+    background: #f5efff;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 120px;
+    margin-bottom: 18px;
+}
+
+#chat-box p {
+    white-space: pre-line;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+#user-input {
+    width: 75%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+}
+
+.cart-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #ddd;
+}
+
+.cart-input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin: 5px;
+    max-width: 180px;
+}
+
+#cart-items {
+    margin: 20px 0;
+}
+
+.cart-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cart-total {
+    color: #7138c8;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#cart-message {
+    margin-top: 15px;
+    color: #7138c8;
+}
+
+#order-preview,
+#order-result,
+#track-result {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#order-result h2 {
+    margin-top: 15px;
+}
+
+footer {
+    background: #39205d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width:650px) {
+    .hero {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    #user-input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍔 Twiggy Genie</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#foods">Foods</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#cart">🛒 View Cart</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h1>Delicious Food,<br>Delivered With Magic!</h1>
+        <p>Your Personal AI Food Ordering Assistant 🤖</p>
+        <button onclick="document.getElementById('assistant').scrollIntoView()">
+            Order Now
+        </button>
+    </div>
+    <img src="images/burger.webp" alt="Delicious Burger">
+</div>
+
+<section id="foods">
+    <h2>🍽️ Popular Dishes</h2>
+
+    <div class="food-grid">
+
+        <div class="food-card">
+            <img src="images/dosa.webp" alt="Dosa">
+            <h3>Mysore Masala Dosa</h3>
+            <p>South Indian Special</p>
+            <button onclick="chooseFood('Mysore Masala Dosa')">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/burger.webp" alt="Burger">
+            <h3>Cheese Burger</h3>
+            <p>Delicious and cheesy</p>
+            <button onclick="chooseFood('Cheese Burger')">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/pizza.webp" alt="Pizza">
+            <h3>Italian Pizza</h3>
+            <p>Hot and crispy</p>
+            <button onclick="chooseFood('Italian Pizza')">Order Now</button>
+        </div>
+
+        <div class="food-card">
+            <img src="images/biryani.webp" alt="Biryani">
+            <h3>Special Biryani</h3>
+            <p>Rich and flavorful</p>
+            <button onclick="chooseFood('Special Biryani')">Order Now</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="assistant">
+    <h2>🤖 Ask Twiggy Genie</h2>
+
+    <div class="chat">
+        <div id="chat-box">
+            <p>🤖 Hello! Welcome to Twiggy Genie.</p>
+            <p>What delicious food would you like today?</p>
+        </div>
+
+        <input type="text" id="user-input"
+               placeholder="Type your food order...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</section>
+
+<section id="cart">
+    <h2>🛒 My Shopping Cart</h2>
+
+    <div class="cart-box">
+
+        <h3>Add Food Using Dish ID</h3>
+        <p>Enter the dish ID from your food dataset.</p>
+
+        <input type="text" id="dish-id"
+               class="cart-input"
+               placeholder="Example: D0078">
+
+        <input type="number" id="dish-quantity"
+               class="cart-input"
+               value="1" min="1">
+
+        <button onclick="addToCart()">Add to Cart</button>
+        <button onclick="viewCart()">Refresh Cart</button>
+
+        <hr style="margin:20px 0;">
+
+        <button onclick="previewOrder()">Preview Order</button>
+
+        <button id="confirm-order-btn"
+                onclick="placeOrder()"
+                disabled>
+            Confirm & Place Order
+        </button>
+
+        <button onclick="trackLatestOrder()">Track Order</button>
+        <button onclick="loadOrderHistory()">Order History</button>
+
+<div id="order-history"></div>
+
+        <div id="track-result"></div>
+        <div id="order-preview"></div>
+        <div id="order-result"></div>
+
+        <p id="cart-message"></p>
+
+        <div id="cart-items">
+            Your cart items will appear here.
+        </div>
+
+        <div class="cart-total" id="cart-total">
+            Total: ₹0
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Twiggy Genie | AI Powered Food Ordering
+</footer>
+
+<script>
+
+const API_URL = "http://127.0.0.1:8000";
+
+let authToken = "";
+let latestOrderId = "";
+let pendingConfirmationId = "";
+
+
+async function initializeToken() {
+    try {
+        const response = await fetch(API_URL + "/api/eval/token", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                diet: "nonveg",
+                allergens: [],
+                city: "Guntur",
+                budget: 500
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Token generation failed");
+        }
+
+        authToken = data.token || data.access_token;
+
+        if (!authToken) {
+            throw new Error("Token field not found in API response");
+        }
+
+        document.getElementById("cart-message").textContent =
+            "Cart connection ready.";
+
+    } catch (error) {
+        document.getElementById("cart-message").textContent =
+            "Cart connection failed: " + error.message;
+
+        console.error(error);
+    }
+}
+
+
+function chooseFood(food) {
+    document.getElementById("user-input").value = "I want " + food;
+    document.getElementById("assistant").scrollIntoView();
+}
+
+
+async function sendMessage() {
+    const input = document.getElementById("user-input");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const chat = document.getElementById("chat-box");
+
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "👤 " + message;
+    chat.appendChild(userMessage);
+
+    const reply = document.createElement("p");
+    reply.textContent = "🤖 Thinking...";
+    chat.appendChild(reply);
+
+    input.value = "";
+
+    try {
+        const response = await fetch(API_URL + "/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Backend request failed");
+        }
+
+        const data = await response.json();
+        reply.textContent = "🤖 " + data.reply;
+
+    } catch (error) {
+        reply.textContent = "🤖 Sorry! Server connection failed.";
+        console.error(error);
+    }
+}
+
+
+async function addToCart() {
+    const dishId = document.getElementById("dish-id").value.trim();
+    const quantity = Number(document.getElementById("dish-quantity").value);
+    const message = document.getElementById("cart-message");
+
+    if (!dishId) {
+        message.textContent = "Please enter a dish ID.";
+        return;
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        message.textContent = "Please enter a valid quantity.";
+        return;
+    }
+
+    if (!authToken) {
+        message.textContent = "Cart token is not ready. Refresh the page.";
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL + "/api/cart/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + authToken
+            },
+            body: JSON.stringify({
+                dish_id: dishId,
+                quantity: quantity
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === "string"
+                    ? data.detail
+                    : JSON.stringify(data.detail || data)
+            );
+        }
+
+        message.textContent = data.message || "Dish added to cart!";
+
+        pendingConfirmationId = "";
+        document.getElementById("confirm-order-btn").disabled = true;
+
+        await viewCart();
+
+    } catch (error) {
+        message.textContent = "Unable to add item: " + error.message;
+        console.error(error);
+    }
+}
+
+
+async function viewCart() {
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+    const message = document.getElementById("cart-message");
+
+    if (!authToken) {
+        message.textContent = "Cart token is not ready. Refresh the page.";
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL + "/api/cart/view", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + authToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to load cart");
+        }
+
+        cartItems.innerHTML = "";
+
+        if (!data.items || data.items.length === 0) {
+            cartItems.textContent = "Your cart is empty.";
+        } else {
+            data.items.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "cart-item";
+
+                const name = document.createElement("span");
+                name.textContent =
+                    item.dish_name + " × " + item.quantity;
+
+                const price = document.createElement("strong");
+                price.textContent = "₹" + item.subtotal;
+
+                div.appendChild(name);
+                div.appendChild(price);
+                cartItems.appendChild(div);
+            });
+        }
+
+        cartTotal.textContent =
+            "Total: ₹" + (data.total_price || 0);
+
+    } catch (error) {
+        message.textContent = "Unable to load cart: " + error.message;
+        console.error(error);
+    }
+}
+
+
+async function previewOrder() {
+    const message = document.getElementById("cart-message");
+    const preview = document.getElementById("order-preview");
+    const result = document.getElementById("order-result");
+    const confirmButton = document.getElementById("confirm-order-btn");
+
+    if (!authToken) {
+        message.textContent = "Please wait. Cart connection is not ready.";
+        return;
+    }
+
+    try {
+        message.textContent = "Preparing your order...";
+        preview.textContent = "";
+        result.textContent = "";
+        confirmButton.disabled = true;
+        pendingConfirmationId = "";
+
+        const response = await fetch(API_URL + "/api/orders/preview", {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + authToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Order preview failed");
+        }
+
+        pendingConfirmationId = data.confirmation_id;
+
+        preview.innerHTML = "";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "📋 Order Summary";
+        preview.appendChild(heading);
+
+        data.items.forEach(item => {
+            const p = document.createElement("p");
+
+            p.textContent =
+                item.dish_name + " × " +
+                item.quantity + " = ₹" + item.subtotal;
+
+            preview.appendChild(p);
+        });
+
+        const total = document.createElement("h3");
+        total.textContent = "Total: ₹" + data.total_price;
+        preview.appendChild(total);
+
+        const expiry = document.createElement("p");
+        expiry.textContent = "Please confirm within 10 minutes.";
+        preview.appendChild(expiry);
+
+        confirmButton.disabled = false;
+        message.textContent = "Order preview ready!";
+
+    } catch (error) {
+        message.textContent = "Preview failed: " + error.message;
+        console.error(error);
+    }
+}
+
+
+async function placeOrder() {
+    const message = document.getElementById("cart-message");
+    const result = document.getElementById("order-result");
+    const confirmButton = document.getElementById("confirm-order-btn");
+
+    if (!pendingConfirmationId) {
+        message.textContent = "Please preview your order first.";
+        return;
+    }
+
+    const accepted = window.confirm(
+        "Are you sure you want to place this order?"
+    );
+
+    if (!accepted) return;
+
+    try {
+        confirmButton.disabled = true;
+        message.textContent = "Placing your order...";
+
+        const response = await fetch(API_URL + "/api/orders/place", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + authToken
+            },
+            body: JSON.stringify({
+                confirmation_id: pendingConfirmationId
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Order placement failed");
+        }
+
+        pendingConfirmationId = "";
+        latestOrderId = data.order_id;
+
+        result.innerHTML = "";
+
+        const heading = document.createElement("h2");
+        heading.textContent = "🎉 Order Placed Successfully!";
+
+        const orderId = document.createElement("p");
+        orderId.textContent = "Order ID: " + data.order_id;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + data.status;
+
+        result.appendChild(heading);
+        result.appendChild(orderId);
+        result.appendChild(status);
+
+        message.textContent = data.message;
+
+        document.getElementById("order-preview").textContent = "";
+
+        await viewCart();
+
+    } catch (error) {
+        confirmButton.disabled = false;
+        message.textContent = "Order failed: " + error.message;
+        console.error(error);
+    }
+}
+
+
+async function trackLatestOrder() {
+    const output = document.getElementById("track-result");
+
+    if (!latestOrderId) {
+        output.textContent = "Please place an order first on this page.";
+        return;
+    }
+
+    try {
+        output.textContent = "Checking your order...";
+
+        const response = await fetch(
+            API_URL + "/api/orders/" + latestOrderId + "/track",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + authToken
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Tracking failed");
+        }
+
+        output.textContent =
+            "Order ID: " + data.order_id +
+            " | Status: " + data.status;
+
+    } catch (error) {
+        output.textContent = "Tracking failed: " + error.message;
+        console.error(error);
+    }
+}
+
+async function loadOrderHistory() {
+    const result = document.getElementById("order-history");
+
+    try {
+        const response = await fetch(API_URL + "/api/orders/history", {
+            headers: {
+                "Authorization": "Bearer " + authToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to load order history");
+        }
+
+        result.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Your Order History";
+        result.appendChild(heading);
+
+        if (!data.orders || data.orders.length === 0) {
+            result.append("No orders found.");
+            return;
+        }
+
+        data.orders.forEach(order => {
+            const card = document.createElement("div");
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Order ID: " + order.order_id +
+                " | Total: ₹" + order.total_price +
+                " | Status: " + order.status;
+
+            card.appendChild(details);
+
+            if (["PLACED", "ACCEPTED"].includes(order.status)) {
+                const cancelButton = document.createElement("button");
+                cancelButton.textContent = "Cancel Order";
+
+                cancelButton.onclick = function () {
+                    cancelPreviousOrder(order.order_id);
+                };
+
+                card.appendChild(cancelButton);
+            }
+
+            result.appendChild(card);
+        });
+
+    } catch (error) {
+        result.textContent = "Error: " + error.message;
+    }
+}
+
+
+async function cancelPreviousOrder(orderId) {
+    const accepted = confirm("Are you sure you want to cancel this order?");
+
+    if (!accepted) return;
+
+    try {
+        const response = await fetch(
+            API_URL + "/api/orders/" + orderId + "/cancel",
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + authToken
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Cancellation failed");
+        }
+
+        alert("Order cancelled successfully!");
+
+        await loadOrderHistory();
+
+    } catch (error) {
+        alert("Error: " + error.message);
+    }
+}
+
+
+document.addEventListener("DOMContentLoaded", initializeToken);
+
+</script>
+
+</body>
+</html>
